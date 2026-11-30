@@ -3,6 +3,7 @@
 
 import json
 import subprocess
+import sys
 import threading
 
 import gi
@@ -10,6 +11,10 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("AppIndicator3", "0.1")
 from gi.repository import AppIndicator3, Gdk, GLib, Gtk
+
+if "--version" in sys.argv:
+    print("DockTray 1.0.0 (continuous)")
+    sys.exit(0)
 
 APP_ID = "docktray"
 ICON_PATH = "/usr/share/icons/hicolor/512x512/apps/docktray.png"

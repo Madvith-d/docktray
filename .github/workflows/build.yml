@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install pyinstaller
+          .venv/bin/pip install pyinstaller PyGObject
           .venv/bin/pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
@@ -39,7 +39,7 @@ jobs:
       - name: Smoke-test the binary
         run: |
           test -x ./dist/docktray
-          ./dist/docktray --version || true
+          ./dist/docktray --version
       - uses: actions/upload-artifact@v4
         with:
           name: docktray-ubuntu-24.04
@@ -60,7 +60,7 @@ jobs:
       - name: Build with PyInstaller
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pyinstaller
+          python3 -m pip install pyinstaller PyGObject
           pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
@@ -70,7 +70,7 @@ jobs:
       - name: Smoke-test the binary
         run: |
           test -x ./dist/docktray
-          ./dist/docktray --version || true
+          ./dist/docktray --version
       - uses: actions/upload-artifact@v4
         with:
           name: docktray-fedora-41
@@ -91,7 +91,7 @@ jobs:
         run: |
           python3 -m venv /opt/venv
           /opt/venv/bin/pip install --upgrade pip
-          /opt/venv/bin/pip install pyinstaller
+          /opt/venv/bin/pip install pyinstaller PyGObject
           /opt/venv/bin/pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
@@ -101,7 +101,7 @@ jobs:
       - name: Smoke-test the binary
         run: |
           test -x ./dist/docktray
-          ./dist/docktray --version || true
+          ./dist/docktray --version
       - uses: actions/upload-artifact@v4
         with:
           name: docktray-archlinux

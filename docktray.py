@@ -12,7 +12,7 @@ gi.require_version("AppIndicator3", "0.1")
 from gi.repository import AppIndicator3, Gdk, GLib, Gtk
 
 APP_ID = "docktray"
-ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/docktray.svg"
+ICON_PATH = "/usr/share/icons/hicolor/512x512/apps/docktray.png"
 FALLBACK_ICON = "docker-container"  # falls back to a theme icon if file missing
 REFRESH_INTERVAL_MS = 5000
 

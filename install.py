@@ -9,7 +9,7 @@ import sys
 FILES = {
     "docktray.py": "/usr/local/bin/docktray",
     "docktray.desktop": "/usr/share/applications/docktray.desktop",
-    "icons/docktray.svg": "/usr/share/icons/hicolor/scalable/apps/docktray.svg",
+    "icons/docktray.png": "/usr/share/icons/hicolor/512x512/apps/docktray.png",
 }
 
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icons/docktray.png" width="160" alt="DockTray logo" />
+</p>
+
 # DockTray
 
 A Linux system-tray app for managing Docker containers and images.

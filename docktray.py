@@ -9,17 +9,26 @@ import threading
 import gi
 
 gi.require_version("Gtk", "3.0")
-try:
-    gi.require_version("AppIndicator3", "0.1")
-    from gi.repository import AppIndicator3
-except ValueError:
-    gi.require_version("AyatanaAppIndicator3", "0.1")
-    from gi.repository import AyatanaAppIndicator3 as AppIndicator3
 from gi.repository import Gdk, GLib, Gtk
 
 if "--version" in sys.argv:
     print("DockTray 1.0.0 (continuous)")
     sys.exit(0)
+
+try:
+    gi.require_version("AppIndicator3", "0.1")
+    from gi.repository import AppIndicator3
+except ValueError:
+    try:
+        gi.require_version("AyatanaAppIndicator3", "0.1")
+        from gi.repository import AyatanaAppIndicator3 as AppIndicator3
+    except ValueError:
+        sys.exit(
+            "DockTray needs an AppIndicator implementation. Install one, e.g.:\n"
+            "  Debian/Ubuntu: sudo apt install gir1.2-ayatanaappindicator3-1\n"
+            "  Fedora:        sudo dnf install libayatana-appindicator-gtk3\n"
+            "  Arch:          sudo pacman -S libayatana-appindicator"
+        )
 
 APP_ID = "docktray"
 ICON_PATH = "/usr/share/icons/hicolor/512x512/apps/docktray.png"

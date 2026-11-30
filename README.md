@@ -76,10 +76,29 @@ Binaries are published automatically to the **[continuous build release](https:/
 - `docktray-fedora-41` — Fedora 41 (also runs on newer Fedora)
 - `docktray-archlinux` — Arch Linux
 
-Download one, make it executable, and run it (no Python install needed — Python and PyGObject are bundled):
+### One-liner install
 
 ```bash
-curl -LO https://github.com/Madvith-d/docktray/releases/latest/download/docktray-ubuntu-24.04
+curl -fsSL https://raw.githubusercontent.com/Madvith-d/docktray/main/install.sh | sudo bash
+```
+
+The installer auto-detects your distro (Ubuntu/Debian, Fedora/RHEL, Arch), downloads
+the matching binary, installs it to `/usr/local/bin/docktray`, and checks for updates:
+
+- **Already installed?** it compares your installed version with the latest CI build and
+  asks whether to update (`Update available: abc1234 -> def5678. Update now? [Y/n]`)
+- **Update manually** any time: `sudo docktray-update` — or re-run the one-liner / `--update`
+- **Uninstall**: `curl -fsSL https://raw.githubusercontent.com/Madvith-d/docktray/main/install.sh | sudo bash -s -- --uninstall`
+  (or `sudo ./install.sh --uninstall`)
+
+It stores its version under `/usr/local/share/docktray/VERSION` to detect updates.
+
+### Manual download
+
+You can also grab a binary directly (no Python needed — Python and PyGObject are bundled):
+
+```bash
+curl -fLO https://github.com/Madvith-d/docktray/releases/download/continuous/docktray-ubuntu-24.04
 chmod +x docktray-ubuntu-24.04
 ./docktray-ubuntu-24.04
 ```

@@ -136,7 +136,6 @@ jobs:
           tag_name: continuous
           target_commitish: ${{ github.sha }}
           name: DockTray (continuous build)
-          prerelease: true
           files: out/docktray-*
           body: |
             Rolling binaries from the latest successful CI run on `main` (${{ github.sha }}).

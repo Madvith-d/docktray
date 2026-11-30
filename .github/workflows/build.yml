@@ -27,14 +27,16 @@ jobs:
             || true
       - name: Build with PyInstaller
         run: |
-          python3 -m venv .venv
+          python3 -m venv --system-site-packages .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install pyinstaller PyGObject
+          .venv/bin/pip install pyinstaller
           .venv/bin/pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
             --hidden-import gi.repository.GLib \
             --hidden-import gi.repository.AppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
             --collect-all gi docktray.py
       - name: Smoke-test the binary
         run: |
@@ -60,12 +62,14 @@ jobs:
       - name: Build with PyInstaller
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pyinstaller PyGObject
+          python3 -m pip install pyinstaller
           pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
             --hidden-import gi.repository.GLib \
             --hidden-import gi.repository.AppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
             --collect-all gi docktray.py
       - name: Smoke-test the binary
         run: |
@@ -89,14 +93,16 @@ jobs:
             gtk3 libayatana-appindicator python-gobject cairo git
       - name: Build with PyInstaller
         run: |
-          python3 -m venv /opt/venv
+          python3 -m venv --system-site-packages /opt/venv
           /opt/venv/bin/pip install --upgrade pip
-          /opt/venv/bin/pip install pyinstaller PyGObject
+          /opt/venv/bin/pip install pyinstaller
           /opt/venv/bin/pyinstaller --clean --onefile --name docktray \
             --hidden-import gi.repository.Gtk \
             --hidden-import gi.repository.Gdk \
             --hidden-import gi.repository.GLib \
             --hidden-import gi.repository.AppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
+            --hidden-import gi.repository.AyatanaAppIndicator3 \
             --collect-all gi docktray.py
       - name: Smoke-test the binary
         run: |

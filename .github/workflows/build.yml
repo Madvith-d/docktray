@@ -107,3 +107,43 @@ jobs:
           name: docktray-archlinux
           path: dist/docktray
           if-no-files-found: error
+
+  publish-continuous-release:
+    name: Publish continuous release
+    needs: [build-ubuntu, build-fedora, build-arch]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all binaries
+        uses: actions/download-artifact@v4
+        with:
+          path: binaries
+
+      - name: Flatten and rename binaries
+        run: |
+          mkdir -p out
+          cp binaries/docktray-ubuntu-24.04/docktray out/docktray-ubuntu-24.04
+          cp binaries/docktray-fedora-41/docktray out/docktray-fedora-41
+          cp binaries/docktray-archlinux/docktray out/docktray-archlinux
+          chmod +x out/*
+          ls -la out
+
+      - name: Replace previous continuous release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: continuous
+          target_commitish: ${{ github.sha }}
+          name: DockTray (continuous build)
+          prerelease: true
+          files: out/docktray-*
+          body: |
+            Rolling binaries from the latest successful CI run on `main` (${{ github.sha }}).
+
+            - `docktray-ubuntu-24.04` — Ubuntu 24.04 (also runs on newer Ubuntu)
+            - `docktray-fedora-41` — Fedora 41 (also runs on newer Fedora)
+            - `docktray-archlinux` — Arch Linux
+
+            The binaries bundle Python and PyGObject; install GTK 3 and an
+            AppIndicator implementation on the target system. See the README.

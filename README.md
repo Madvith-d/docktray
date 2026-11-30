@@ -68,6 +68,25 @@ sudo rm /usr/local/bin/docktray /usr/share/applications/docktray.desktop /usr/sh
   docker context and permissions.
 - Deleting a running container uses `docker rm -f` (stops it first).
 
+## Releases
+
+Binaries are published automatically to the **[continuous build release](https://github.com/Madvith-d/docktray/releases/tag/continuous)** — every successful CI run on `main` replaces them with the latest build:
+
+- `docktray-ubuntu-24.04` — Ubuntu 24.04 (also runs on newer Ubuntu)
+- `docktray-fedora-41` — Fedora 41 (also runs on newer Fedora)
+- `docktray-archlinux` — Arch Linux
+
+Download one, make it executable, and run it (no Python install needed — Python and PyGObject are bundled):
+
+```bash
+curl -LO https://github.com/Madvith-d/docktray/releases/latest/download/docktray-ubuntu-24.04
+chmod +x docktray-ubuntu-24.04
+./docktray-ubuntu-24.04
+```
+
+GTK 3 and an AppIndicator implementation are still required on the target system
+(see [Requirements](#requirements)).
+
 ## CI-built binaries
 
 Every push to `main` (and every PR) runs the [Build binaries](.github/workflows/build.yml)

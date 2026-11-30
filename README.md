@@ -1,0 +1,84 @@
+# DockTray
+
+A Linux system-tray app for managing Docker containers and images.
+
+## Features
+
+- Tray icon lists all containers, grouped into running (●) and stopped (○)
+- Per-container actions: **Start**, **Stop**, **Restart**, **Delete** (with confirmation)
+- **Manage images** window listing every image on the system with ID, repository, tag, and size
+- Images currently in use by running containers are marked **In use**
+- Filter to show only **unused** images
+- Delete images (with confirmation; uses `docker rmi -f`)
+- Auto-refreshes every 5 seconds
+
+## Requirements
+
+- Linux with a system-tray implementation (GNOME needs an extension such as
+  AppIndicator/KStatusNotifier support; native on MATE, XFCE, KDE, Cinnamon)
+- Python 3 with PyGObject (`python3-gi`)
+- GTK 3 and `gir1.2-ayatanaappindicator3-1` (or `gir1.2-appindicator3-1`)
+- Docker CLI (`docker`) reachable by the current user
+- Your user in the `docker` group: `sudo usermod -aG docker $USER` (re-login)
+
+### Debian/Ubuntu
+
+```bash
+sudo apt install python3 python3-gi gir1.2-ayatanaappindicator3-1 gir1.2-gtk-3.0 docker.io
+```
+
+### Fedora
+
+```bash
+sudo dnf install python3-gobject gtk3 libappindicator-gtk3 docker
+```
+
+## Install
+
+```bash
+sudo ./install.py
+```
+
+Or run directly:
+
+```bash
+python3 docktray.py
+```
+
+## Uninstall
+
+```bash
+sudo rm /usr/local/bin/docktray /usr/share/applications/docktray.desktop /usr/share/icons/hicolor/scalable/apps/docktray.svg
+```
+
+## Usage
+
+1. Launch **DockTray** from your app menu (or run `docktray`).
+2. Click the tray icon to see all containers; each container has a submenu with actions.
+3. Choose **Manage images…** to open the image manager window.
+4. Select an image and press **Delete selected image…**, or toggle **Show only unused images** to spot cleanup candidates.
+
+## Notes
+
+- The app talks to Docker through the `docker` CLI, so it honors your existing
+  docker context and permissions.
+- Deleting a running container uses `docker rm -f` (stops it first).
+
+## CI-built binaries
+
+Every push to `main` (and every PR) runs the [Build binaries](.github/workflows/build.yml)
+workflow, which produces standalone PyInstaller binaries for:
+
+- Ubuntu 24.04
+- Fedora 41
+- Arch Linux
+
+Download them from the workflow run's **Artifacts** section (`docktray-<distro>`).
+The binaries bundle Python and PyGObject, but still need GTK 3 and an
+AppIndicator implementation installed on the target system.
+
+## Run from source
+
+```bash
+python3 docktray.py
+```

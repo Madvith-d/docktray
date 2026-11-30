@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DockTray
+Comment=Manage Docker containers and images from the system tray
+Exec=docktray
+Icon=docktray
+Terminal=false
+Categories=System;Development;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

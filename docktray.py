@@ -36,20 +36,33 @@ APP_ID = "docktray"
 ICON_PATH = "/usr/share/icons/hicolor/512x512/apps/docktray.png"
 FALLBACK_ICON = "docker-container"  # falls back to a theme icon if file missing
 REFRESH_INTERVAL_MS = 5000
+LAST_DOCKER_ERROR = ""
+
+
+def _record_error(text):
+    global LAST_DOCKER_ERROR
+    LAST_DOCKER_ERROR = (text or "unknown error").strip()
 
 
 def run_docker(*args):
     """Run a docker CLI command and return parsed JSON output, or None on failure."""
     try:
-        out = subprocess.run(
+        result = subprocess.run(
             ["docker", *args],
             capture_output=True, text=True, timeout=30, check=True,
-        ).stdout
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, FileNotFoundError):
+        )
+        return json.loads(result.stdout) if result.stdout else []
+    except FileNotFoundError:
+        _record_error("docker CLI not found on PATH. Is Docker installed?")
         return None
-    try:
-        return json.loads(out)
+    except subprocess.TimeoutExpired:
+        _record_error(f"docker {' '.join(args)} timed out")
+        return None
+    except subprocess.CalledProcessError as e:
+        _record_error((e.stderr or e.stdout or "").strip())
+        return None
     except json.JSONDecodeError:
+        _record_error(f"Unexpected docker output: {result.stdout[:200]}")
         return None
 
 
@@ -145,6 +158,9 @@ class DockerTrayApp:
             down = Gtk.MenuItem.new_with_label("Docker daemon unreachable")
             down.set_sensitive(False)
             self.menu.append(down)
+            details = Gtk.MenuItem.new_with_label("Error details…")
+            details.connect("activate", self.show_docker_error)
+            self.menu.append(details)
         elif not containers:
             empty = Gtk.MenuItem.new_with_label("No containers")
             empty.set_sensitive(False)
@@ -234,6 +250,16 @@ class DockerTrayApp:
                 ok, err = docker_simple("rm", "-f", cid)
                 GLib.idle_add(self.action_done, ok, err, f"delete {name}")
             threading.Thread(target=worker, daemon=True).start()
+
+    def show_docker_error(self, *_):
+        dialog = Gtk.MessageDialog(
+            transient_for=None, flags=0,
+            message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.CLOSE,
+            text="Docker command failed",
+        )
+        dialog.format_secondary_text(LAST_DOCKER_ERROR or "No details captured.")
+        dialog.run()
+        dialog.destroy()
 
     def error_dialog(self, message):
         dialog = Gtk.MessageDialog(

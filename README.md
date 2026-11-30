@@ -52,7 +52,7 @@ python3 docktray.py
 ## Uninstall
 
 ```bash
-sudo rm /usr/local/bin/docktray /usr/share/applications/docktray.desktop /usr/share/icons/hicolor/scalable/apps/docktray.svg
+sudo rm /usr/local/bin/docktray /usr/share/applications/docktray.desktop /usr/share/icons/hicolor/512x512/apps/docktray.png
 ```
 
 ## Usage

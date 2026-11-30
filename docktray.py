@@ -123,7 +123,7 @@ class DockerTrayApp:
 
     def refresh(self):
         self.rebuild_menu()
-        return GLib.source_continue
+        return True
 
     def rebuild_menu(self):
         for item in self.menu.get_children():
@@ -218,7 +218,7 @@ class DockerTrayApp:
         if not ok:
             self.error_dialog(f"Failed to {desc}:\n{err}")
         self.rebuild_menu()
-        return GLib.source_remove
+        return False
 
     def delete_container(self, cid, name):
         dialog = Gtk.MessageDialog(
@@ -371,7 +371,7 @@ class DockerTrayApp:
             self.error_dialog(f"Failed to delete image:\n{err}")
         self.refresh_images_store()
         self.rebuild_menu()
-        return GLib.source_remove
+        return False
 
 
 if __name__ == "__main__":
